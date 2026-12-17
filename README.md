@@ -30,3 +30,105 @@ After cloning the repository run `npm install` & then run:
 `./setUpProjectName.sh <your-project-name>`.
 This will automatically replace the name of the current project `react-template` to whatever project name you provide.
 Remember to change the `<title></title>` in **index.html** yourself as it needs to be human readable.
+
+---
+
+# Shocking Kart
+
+Shocking Kart is a responsive React shopping experience built around a playful “QStore” storefront. It combines a category-focused landing page with a live product catalog and a persistent in-browser cart experience.
+
+## Highlights
+
+- **Curated landing page** - A QStore hero, category previews, and links to the store experience.
+- **Live product catalog** - Products are loaded from the Fake Store API and rendered with title, category, price, rating, and imagery.
+- **Flexible cart controls** - Add or remove quantities with buttons or direct numeric input.
+- **Checkout summary** - Review cart items, adjust quantities, remove products, and calculate item, shipping, and grand totals.
+- **Cart status indicator** - The header displays the number of distinct products currently in the cart.
+- **Loading and error states** - Store and checkout views provide feedback while products are loading or when an API request fails.
+
+## Pages
+
+| Route | Purpose |
+| --- | --- |
+| `/` | QStore landing page with the hero and stationery, toys, and clothing highlights |
+| `/store` | Product catalog with quantity controls and add-to-cart actions |
+| `/checkout` | Cart review and checkout cost summary |
+
+## Technology
+
+- React 19
+- React Router
+- Vite
+- CSS Modules
+- Fake Store API
+- Vitest and React Testing Library
+- ESLint and Prettier
+
+## How It Works
+
+The app loads product data once in the root `App` component and adds local `quantity` and `inCart` fields to each product. The fetched products and update function are shared with nested pages through React Router outlet context.
+
+- The home page provides the storefront introduction and category cards.
+- The store page manages item quantities and marks selected items as in the cart.
+- The checkout page filters cart items and calculates the order summary.
+- The header derives its cart count from the shared product state.
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js
+- npm
+
+### Installation
+
+```bash
+npm install
+```
+
+### Run locally
+
+```bash
+npm run dev
+```
+
+Vite will print the local development URL in the terminal.
+
+### Production build
+
+```bash
+npm run build
+npm run preview
+```
+
+## Quality Checks
+
+Run the test suite:
+
+```bash
+npm test
+```
+
+Run lint checks:
+
+```bash
+npm run lint
+```
+
+## Project Structure
+
+```text
+src/
+├── app.jsx                 # Shared layout and product data loading
+├── routes.jsx              # Application route configuration
+├── components/
+│   ├── header/             # Navigation and cart count
+│   ├── home/               # Storefront hero
+│   ├── homeFlashCard/      # Category feature cards
+│   ├── shop/               # Product catalog and cart actions
+│   ├── checkout/           # Cart review and totals
+│   ├── footer/             # Store links and social links
+│   └── errorPage/          # Route error state
+├── assets/                 # Logos and storefront imagery
+└── styles/                 # Global and application styles
+```
